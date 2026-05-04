@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Quản lý Tiệm Bánh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="admin-root">
+        <!-- Form đăng nhập Admin -->
+        <div id="login-container" style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+            <div class="checkout-form">
+                <h2 style="text-align: center; margin-bottom: 20px;">Quản Trị Tiệm Bánh</h2>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="admin-user" placeholder="admin">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="admin-pass" placeholder="123456">
+                </div>
+                <button class="btn" onclick="handleAdminLogin()">Đăng nhập</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Quản trị -->
+        <div id="dashboard-container" class="admin-container" style="display: none;">
+            <aside class="sidebar">
+                <h2>Admin</h2>
+                <nav class="sidebar-nav">
+                    <a href="#" class="active" onclick="showTab('products')">Sản phẩm</a>
+                    <a href="#" onclick="showTab('orders')">Đơn hàng</a>
+                    <a href="#" onclick="showTab('stats')">Thống kê</a>
+                    <a href="index.html" style="margin-top: 50px; background: rgba(0,0,0,0.3)">Về cửa hàng</a>
+                </nav>
+            </aside>
+
+            <main class="main-content">
+                <!-- Tab Sản phẩm -->
+                <div id="tab-products">
+                    <h2>Quản lý kho bánh</h2>
+                    <div class="checkout-form" style="margin: 20px 0; max-width: 100%;">
+                        <div class="product-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; align-items: end;">
+                            <div class="form-group">
+                                <label>Tên bánh</label>
+                                <input type="text" id="new-name">
+                            </div>
+                            <div class="form-group">
+                                <label>Giá tiền (VNĐ)</label>
+                                <input type="number" id="new-price">
+                            </div>
+                            <div class="form-group">
+                                <label>Ảnh</label>
+                                <input type="file" id="new-img" accept="image/*">
+                            </div>
+                            <div class="form-group">
+                                <button class="btn" onclick="addProduct()">Thêm bánh</button>
+                            </div>
+                        </div>
+                    </div>
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Ảnh</th>
+                                <th>Tên</th>
+                                <th>Giá</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-product-list"></tbody>
+                    </table>
+                </div>
+
+                <!-- Tab Đơn hàng -->
+                <div id="tab-orders" style="display: none;">
+                    <h2>Danh sách đơn hàng</h2>
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Tài khoản</th>
+                                <th>Khách hàng</th>
+                                <th>Địa chỉ / SĐT</th>
+                                <th>Sản phẩm</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Xóa</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-order-list"></tbody>
+                    </table>
+                </div>
+
+                <!-- Tab Thống kê -->
+                <div id="tab-stats" style="display: none;">
+                    <h2>Báo cáo kinh doanh</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <p>Tổng đơn hàng tháng này</p>
+                            <div class="stat-val" id="stat-count">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <p>Doanh thu tháng này</p>
+                            <div class="stat-val" id="stat-revenue">0 VNĐ</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

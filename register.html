@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - Tiệm Bánh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Tiệm Bánh</a>
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="login.html">Đăng nhập</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="checkout-form" style="max-width: 400px; margin: 50px auto;">
+            <h2 style="text-align: center; margin-bottom: 25px;">Đăng Ký Tài Khoản</h2>
+            <div class="form-group">
+                <label>Tên đăng nhập</label>
+                <input type="text" id="reg-user" placeholder="Nhập username">
+            </div>
+            <div class="form-group">
+                <label>Mật khẩu</label>
+                <input type="password" id="reg-pass" placeholder="••••••••">
+            </div>
+            <div class="form-group">
+                <label>Xác nhận mật khẩu</label>
+                <input type="password" id="reg-confirm" placeholder="••••••••">
+            </div>
+            <button class="btn" onclick="handleRegister()">Đăng ký ngay</button>
+            <p style="text-align: center; margin-top: 15px; font-size: 0.9rem;">
+                Đã có tài khoản? <a href="login.html" style="color: var(--primary); font-weight: 600;">Đăng nhập</a>
+            </p>
+        </div>
+    </main>
+
+    <script>
+        function handleRegister() {
+            const user = document.getElementById('reg-user').value.trim();
+            const pass = document.getElementById('reg-pass').value;
+            const confirmPass = document.getElementById('reg-confirm').value;
+
+            if (!user || !pass || !confirmPass) return alert('Vui lòng điền đủ thông tin!');
+            if (pass !== confirmPass) return alert('Mật khẩu xác nhận không khớp!');
+
+            const users = JSON.parse(localStorage.getItem('bakery_users')) || [];
+            if (users.find(u => u.username === user)) return alert('Tên đăng nhập đã tồn tại!');
+
+            users.push({ username: user, password: pass });
+            localStorage.setItem('bakery_users', JSON.stringify(users));
+            
+            alert('Đăng ký thành công! Mời bạn đăng nhập.');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

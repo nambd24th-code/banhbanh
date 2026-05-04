@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiệm Bánh - Hương vị ngọt ngào từ Tân An</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Tiệm Bánh</a>
+        <nav>
+            <a href="index.html" class="active">Trang chủ</a>
+            <a href="#sanpham">Sản phẩm</a>
+            <a href="#giohang" onclick="showCart()">Giỏ hàng <span id="cart-count">0</span></a>
+            <a href="admin.html">Admin</a>
+            <div id="auth-links" style="display: inline-block; margin-left: 15px;">
+                <a href="login.html" id="login-link">Đăng nhập</a>
+                <span id="user-info" style="display:none; color: white;">
+                    Xin chào, <b id="user-display"></b> | 
+                    <a href="#" onclick="showOrders()" style="display: inline; color: #bae6fd; margin-left: 5px;">Đơn hàng</a> |
+                    <a href="#" onclick="handleLogout()" style="display: inline; color: #bae6fd; margin-left: 5px;">Thoát</a>
+                </span>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- Trang chủ -->
+        <section class="banner">
+            <h1>Tiệm Bánh Thơm Ngon</h1>
+            <p>Đặc sản bánh thủ công - 123 Thành phố Tân An, Long An</p>
+        </section>
+
+        <section class="container" id="sanpham">
+            <h2 class="section-title">Bánh Tươi Mỗi Ngày</h2>
+            <div class="product-grid" id="product-list">
+                <!-- JS sẽ render sản phẩm vào đây -->
+            </div>
+        </section>
+
+        <section class="container" id="lienhe" style="margin-top: 50px; background: white; padding: 40px; border-radius: 20px; box-shadow: var(--shadow);">
+            <h2 class="section-title">Liên Hệ Với Chúng Tôi</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                <div>
+                    <p><strong>Địa chỉ:</strong> 123 Thành phố Tân An, Long An</p>
+                    <p><strong>Hotline:</strong> 0912 345 678</p>
+                    <p><strong>Giờ mở cửa:</strong> 07:00 - 21:00 (Mỗi ngày)</p>
+                    <p><strong>Email:</strong> lienhe@tiembanhtanan.com</p>
+                </div>
+                <div style="background: #e0f2fe; border-radius: 15px; padding: 20px; text-align: center; color: var(--primary);">
+                    <h3>Giao hàng tận nơi</h3>
+                    <p>Miễn phí giao hàng trong nội thành Tân An cho đơn từ 200.000đ</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background: #0c4a6e; color: white; padding: 40px 20px; text-align: center; margin-top: 50px;">
+        <p><strong>TIỆM BÁNH TÂN AN</strong></p>
+        <p>Địa chỉ: 123 Thành phố Tân An, Long An</p>
+        <p style="margin-top: 20px; opacity: 0.7;">&copy; 2024 Tiệm Bánh. Hân hạnh phục vụ quý khách.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

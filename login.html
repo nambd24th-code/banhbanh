@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Tiệm Bánh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Tiệm Bánh</a>
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="register.html">Đăng ký</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="checkout-form" style="max-width: 400px; margin: 50px auto;">
+            <h2 style="text-align: center; margin-bottom: 25px;">Đăng Nhập</h2>
+            <div class="form-group">
+                <label>Tên đăng nhập</label>
+                <input type="text" id="login-user" placeholder="Username">
+            </div>
+            <div class="form-group">
+                <label>Mật khẩu</label>
+                <input type="password" id="login-pass" placeholder="Password">
+            </div>
+            <button class="btn" onclick="handleLogin()">Đăng nhập</button>
+            <p style="text-align: center; margin-top: 15px; font-size: 0.9rem;">
+                Chưa có tài khoản? <a href="register.html" style="color: var(--primary); font-weight: 600;">Đăng ký</a>
+            </p>
+        </div>
+    </main>
+
+    <script>
+        function handleLogin() {
+            const user = document.getElementById('login-user').value.trim();
+            const pass = document.getElementById('login-pass').value;
+
+            const users = JSON.parse(localStorage.getItem('bakery_users')) || [];
+            const foundUser = users.find(u => u.username === user && u.password === pass);
+
+            if (foundUser) {
+                localStorage.setItem('bakery_logged_in', JSON.stringify({ username: user }));
+                alert('Đăng nhập thành công!');
+                window.location.href = 'index.html';
+            } else {
+                alert('Sai tên đăng nhập hoặc mật khẩu!');
+            }
+        }
+    </script>
+</body>
+</html>
